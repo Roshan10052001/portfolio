@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guddu Yadav | Software Developer</title>
+  <meta name="description" content="Guddu Yadav is an MS Computer Science student at Saint Louis University with experience in backend development, AI agent systems, FastAPI, PostgreSQL, Docker, and full-stack development." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box}
+    :root{
+      --bg:#090b12;
+      --bg-soft:#111522;
+      --card:rgba(255,255,255,0.05);
+      --card-2:rgba(255,255,255,0.03);
+      --text:#eef2ff;
+      --muted:#afb6d4;
+      --accent:#8a7dff;
+      --accent2:#58e4c3;
+      --accent3:#ffb56b;
+      --border:rgba(138,125,255,.18);
+      --shadow:0 18px 55px rgba(0,0,0,.28);
+      --maxw:1180px;
+    }
+    html{scroll-behavior:smooth}
+    body{
+      font-family:'DM Sans',sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(circle at top right, rgba(138,125,255,.13), transparent 24%),
+        radial-gradient(circle at bottom left, rgba(88,228,195,.08), transparent 24%),
+        linear-gradient(180deg,var(--bg),var(--bg-soft));
+      overflow-x:hidden;
+    }
+    h1,h2,h3,h4{font-family:'Syne',sans-serif}
+    a{text-decoration:none;color:inherit}
+    img{max-width:100%;display:block}
+
+    .noise{position:fixed;inset:0;pointer-events:none;opacity:.02;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+    .container{max-width:var(--maxw);margin:0 auto;padding:0 20px}
+
+    header{
+      position:sticky;top:0;z-index:1000;
+      backdrop-filter:blur(16px);
+      background:rgba(9,11,18,.76);
+      border-bottom:1px solid var(--border);
+    }
+    .nav{
+      min-height:74px;
+      display:flex;align-items:center;justify-content:space-between;gap:16px;
+    }
+    .brand{
+      font-family:'Syne',sans-serif;font-weight:800;font-size:1.05rem;letter-spacing:.08em;
+      background:linear-gradient(90deg,var(--accent),var(--accent2));
+      -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+      white-space:nowrap;
+    }
+    .nav-toggle{
+      display:none;border:1px solid var(--border);background:rgba(255,255,255,.03);color:var(--text);
+      width:46px;height:46px;border-radius:12px;font-size:1.15rem;cursor:pointer;
+    }
+    .nav-links{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+    .nav-links a{font-size:.82rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+    .nav-links a:hover{color:var(--text)}
+    .nav-btn{
+      padding:.7rem 1rem;border-radius:999px;background:rgba(138,125,255,.15);border:1px solid rgba(138,125,255,.28);color:#fff !important;
+    }
+
+    section{padding:72px 0}
+    .eyebrow{
+      color:var(--accent);font-size:.76rem;text-transform:uppercase;letter-spacing:.18em;
+      display:flex;align-items:center;gap:10px;margin-bottom:14px;
+    }
+    .eyebrow:after{content:"";height:1px;flex:1;background:var(--border)}
+    .section-title{font-size:clamp(2rem,4.6vw,3rem);line-height:1.04;margin-bottom:14px}
+    .section-sub{max-width:760px;color:var(--muted);line-height:1.8;font-size:1rem}
+
+    .hero{padding-top:54px}
+    .hero-grid{display:grid;grid-template-columns:1.18fr .82fr;gap:24px;align-items:start}
+    .badge{
+      display:inline-flex;align-items:center;gap:8px;padding:7px 13px;border-radius:999px;
+      border:1px solid rgba(88,228,195,.24);background:rgba(88,228,195,.08);color:var(--accent2);
+      font-size:.76rem;text-transform:uppercase;letter-spacing:.08em;margin-bottom:18px;
+    }
+    .badge-dot{width:8px;height:8px;border-radius:50%;background:var(--accent2);box-shadow:0 0 14px rgba(88,228,195,.75)}
+    .hero h1{font-size:clamp(3rem,8vw,6.4rem);line-height:.92;letter-spacing:-.05em;margin-bottom:14px}
+    .hero h1 span{display:block;color:transparent;-webkit-text-stroke:1.4px var(--accent)}
+    .hero p{color:var(--muted);font-size:1.05rem;line-height:1.9;max-width:720px}
+    .hero-pills{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 24px}
+    .pill{padding:.48rem .86rem;border-radius:999px;border:1px solid var(--border);background:rgba(255,255,255,.03);font-size:.82rem;color:var(--muted)}
+    .cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:26px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;padding:.95rem 1.2rem;border-radius:999px;font-weight:600;transition:.2s ease;border:1px solid transparent;min-height:48px}
+    .btn:hover{transform:translateY(-2px)}
+    .btn-primary{background:linear-gradient(135deg,var(--accent),#6e89ff);color:white;box-shadow:0 12px 28px rgba(138,125,255,.28)}
+    .btn-secondary{background:rgba(255,255,255,.04);border-color:var(--border)}
+    .btn-ghost{background:rgba(255,255,255,.03);border-color:rgba(255,255,255,.08);color:var(--muted)}
+
+    .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+    .card{background:var(--card);border:1px solid var(--border);border-radius:24px;box-shadow:var(--shadow)}
+    .stat{padding:18px}
+    .stat strong{display:block;font-size:1.9rem;font-family:'Syne',sans-serif;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+    .stat span{display:block;margin-top:4px;color:var(--muted);font-size:.78rem;text-transform:uppercase;letter-spacing:.08em}
+
+    .snapshot{padding:22px}
+    .snapshot h3{font-size:1rem;margin-bottom:14px}
+    .snapshot-item{padding:16px;border-radius:18px;background:var(--card-2);border:1px solid rgba(255,255,255,.05);margin-bottom:12px}
+    .snapshot-item:last-child{margin-bottom:0}
+    .snapshot-item strong{display:block;font-size:.92rem;margin-bottom:4px}
+    .snapshot-item span{font-size:.85rem;color:var(--muted);line-height:1.7}
+
+    .about-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:18px;margin-top:28px}
+    .about-box,.skill-card,.project-card,.edu-card,.contact-card,.exp-card,.cert-card{padding:22px}
+    .about-box p{color:var(--muted);line-height:1.9;margin-bottom:14px}
+    .mini-list{display:grid;gap:12px}
+    .mini{padding:16px;border-radius:18px;background:var(--card-2);border:1px solid rgba(255,255,255,.05)}
+    .mini strong{display:block;font-size:.92rem;margin-bottom:4px}
+    .mini span{font-size:.85rem;color:var(--muted);line-height:1.7}
+
+    .timeline{display:grid;gap:18px;margin-top:28px}
+    .exp-card{display:grid;grid-template-columns:180px 1fr;gap:20px}
+    .exp-time{color:var(--muted);font-size:.82rem;text-transform:uppercase;letter-spacing:.08em;line-height:1.7}
+    .exp-role{font-size:1.12rem;margin-bottom:6px}
+    .company{display:inline-block;padding:5px 10px;border-radius:999px;background:rgba(138,125,255,.16);color:var(--accent);font-size:.8rem;margin-bottom:12px}
+    .company.teal{background:rgba(88,228,195,.14);color:var(--accent2)}
+    .bullets{padding-left:18px}
+    .bullets li{margin-bottom:10px;color:var(--muted);line-height:1.72}
+
+    .skills-grid,.projects-grid,.edu-grid,.contact-grid,.cert-grid{display:grid;gap:16px;margin-top:28px}
+    .skills-grid{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+    .projects-grid{grid-template-columns:repeat(auto-fit,minmax(270px,1fr))}
+    .edu-grid,.contact-grid,.cert-grid{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+    .skill-title{font-size:.78rem;color:var(--accent);text-transform:uppercase;letter-spacing:.12em;margin-bottom:12px}
+    .tags{display:flex;flex-wrap:wrap;gap:8px}
+    .tag{padding:.42rem .74rem;border-radius:10px;border:1px solid rgba(255,255,255,.07);background:rgba(255,255,255,.03);font-size:.79rem;color:var(--muted)}
+
+    .project-card{display:flex;flex-direction:column;gap:12px}
+    .project-num{font-family:'Syne',sans-serif;font-size:2.4rem;font-weight:800;line-height:1;color:rgba(138,125,255,.18)}
+    .project-card h3{font-size:1.08rem}
+    .project-card p{color:var(--muted);line-height:1.76;font-size:.9rem;flex:1}
+    .project-links{display:flex;gap:10px;flex-wrap:wrap}
+    .small-link{padding:.62rem .92rem;border-radius:999px;border:1px solid var(--border);background:rgba(255,255,255,.03);font-size:.8rem}
+    .small-link:hover{border-color:var(--accent);color:var(--accent)}
+
+    .edu-card h3{font-size:1rem;margin-bottom:6px}
+    .edu-card p{color:var(--muted);line-height:1.76;font-size:.9rem}
+    .gpa{margin-top:12px;font-family:'Syne',sans-serif;font-size:1.42rem;color:var(--accent2)}
+
+    .cert-card{display:flex;align-items:flex-start;gap:14px}
+    .cert-icon,.contact-icon{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:rgba(138,125,255,.16);font-size:1.12rem;flex-shrink:0}
+    .cert-card p,.contact-text small{color:var(--muted)}
+    .cert-card h3{font-size:.96rem;margin-bottom:4px}
+
+    .contact-card{display:flex;align-items:center;gap:14px}
+    .contact-text small{display:block;font-size:.74rem;text-transform:uppercase;letter-spacing:.08em}
+    .contact-text span{display:block;margin-top:3px;font-size:.95rem;word-break:break-word}
+
+    .footer{padding:26px 0 38px;text-align:center;color:rgba(255,255,255,.42);font-size:.82rem}
+
+    @media (max-width:980px){
+      .hero-grid,.about-grid,.exp-card{grid-template-columns:1fr}
+      .stats{grid-template-columns:repeat(2,1fr)}
+    }
+    @media (max-width:760px){
+      .nav-toggle{display:inline-grid;place-items:center}
+      .nav-links{
+        position:absolute;left:20px;right:20px;top:82px;display:none;flex-direction:column;align-items:flex-start;
+        padding:18px;border-radius:18px;background:rgba(17,21,34,.98);border:1px solid var(--border);box-shadow:var(--shadow)
+      }
+      .nav-links.open{display:flex}
+      .nav-links a{font-size:.8rem}
+      .nav-btn{width:100%;text-align:center}
+    }
+    @media (max-width:640px){
+      .container{padding:0 16px}
+      section{padding:56px 0}
+      .hero{padding-top:34px}
+      .cta-row{display:grid;grid-template-columns:1fr}
+      .btn{width:100%}
+      .stats{grid-template-columns:1fr 1fr}
+    }
+    @media (max-width:430px){
+      .stats{grid-template-columns:1fr}
+      .pill{width:100%;text-align:center}
+    }
+  </style>
+</head>
+<body>
+  <div class="noise"></div>
+
+  <header>
+    <div class="container nav">
+      <a href="#top" class="brand">GUDDU YADAV</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Open menu">☰</button>
+      <nav class="nav-links" id="navLinks">
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
+        <a class="nav-btn" href="mailto:gudduyadav609054@gmail.com">Email Me</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="badge"><span class="badge-dot"></span>Open to internships and full-time roles</div>
+          <h1>Guddu <span>Yadav</span></h1>
+          <p>
+            Software Developer and MS Computer Science student at Saint Louis University, building backend systems,
+            AI agent workflows, and full-stack applications with FastAPI, PostgreSQL, Redis, Docker, React, and modern developer tools.
+          </p>
+
+          <div class="hero-pills">
+            <span class="pill">📍 St. Louis, Missouri</span>
+            <span class="pill">Backend Development</span>
+            <span class="pill">AI Agent Systems</span>
+            <span class="pill">FastAPI & PostgreSQL</span>
+            <span class="pill">Full-Stack Applications</span>
+          </div>
+
+          <div class="cta-row">
+            <a class="btn btn-primary" href="mailto:gudduyadav609054@gmail.com">Email Me</a>
+            <a class="btn btn-secondary" href="https://www.linkedin.com/in/guddu-yadav/" target="_blank" rel="noreferrer">LinkedIn</a>
+            <a class="btn btn-secondary" href="https://github.com/Roshan10052001/" target="_blank" rel="noreferrer">GitHub</a>
+            <a class="btn btn-ghost" href="./Guddu_Yadav_Resume.pdf" target="_blank" rel="noreferrer">View Resume</a>
+          </div>
+
+          <div class="stats">
+            <div class="card stat"><strong>3.73</strong><span>Master's GPA</span></div>
+            <div class="card stat"><strong>40%</strong><span>Faster response time</span></div>
+            <div class="card stat"><strong>35%</strong><span>Lower DB latency</span></div>
+            <div class="card stat"><strong>6</strong><span>Public GitHub repos</span></div>
+          </div>
+        </div>
+
+        <aside class="card snapshot">
+          <h3>Quick Snapshot</h3>
+          <div class="snapshot-item">
+            <strong>🤖 AI Agent Developer Intern</strong>
+            <span>Working at NeuralSeek on FastAPI endpoints, async connectors, Redis-backed RAG components, prompt orchestration, and evaluation harnesses.</span>
+          </div>
+          <div class="snapshot-item">
+            <strong>🔬 Research Assistant</strong>
+            <span>Building shadow-model pipelines to audit membership inference risk in multimodal medical AI and reporting strict TPR@FPR 0.1% results.</span>
+          </div>
+          <div class="snapshot-item">
+            <strong>🎓 Teaching Assistant</strong>
+            <span>Supporting Computer Vision coursework through grading, debugging help, and explanation of algorithm design and evaluation.</span>
+          </div>
+          <div class="snapshot-item">
+            <strong>⚡ Backend Impact</strong>
+            <span>At Bluestone, improved response time by 40%, reduced search latency by 35%, and streamlined order and inventory workflows.</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <div class="eyebrow">Introduction</div>
+        <h2 class="section-title">About Me</h2>
+        <p class="section-sub">
+          I enjoy building practical software that is fast, reliable, and useful in the real world, especially across backend services,
+          AI-driven workflows, and web applications.
+        </p>
+
+        <div class="about-grid">
+          <div class="card about-box">
+            <p>
+              I am a software developer with internship, research, and teaching experience in backend engineering, AI agent systems,
+              and full-stack development. My recent work includes FastAPI APIs, PostgreSQL optimization, Redis caching,
+              Docker-based deployment, and LLM-integrated enterprise workflows.
+            </p>
+            <p>
+              I like solving engineering problems that improve product quality, system speed, and developer efficiency.
+              Whether it is designing a clean API, optimizing a database query, or building an AI-enabled feature,
+              I enjoy creating solutions that are both practical and scalable.
+            </p>
+            <p>
+              I am currently pursuing my Master of Science in Computer Science at Saint Louis University and actively looking for
+              software, backend, and AI engineering opportunities.
+            </p>
+          </div>
+
+          <div class="card about-box">
+            <div class="mini-list">
+              <div class="mini">
+                <strong>Backend & APIs</strong>
+                <span>FastAPI, REST APIs, Pydantic, SQLAlchemy, HTTP semantics, async patterns, request validation, and API design.</span>
+              </div>
+              <div class="mini">
+                <strong>Data & AI</strong>
+                <span>Python, pandas, NumPy, scikit-learn, RAG pipelines, LLM workflows, evaluation harnesses, and privacy-focused ML experiments.</span>
+              </div>
+              <div class="mini">
+                <strong>Deployment & Collaboration</strong>
+                <span>Docker, Kubernetes manifests, Jenkins, CI/CD, GitHub, Linux, Postman, code reviews, and documentation-driven development.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience">
+      <div class="container">
+        <div class="eyebrow">Work</div>
+        <h2 class="section-title">Experience</h2>
+        <p class="section-sub">My experience combines AI engineering, backend development, research, and teaching.</p>
+
+        <div class="timeline">
+          <div class="card exp-card">
+            <div class="exp-time">Apr 2026 – Present<br>Remote</div>
+            <div>
+              <h3 class="exp-role">AI Agent Developer Intern</h3>
+              <span class="company">NeuralSeek</span>
+              <ul class="bullets">
+                <li>Designing and developing AI agent pipelines by building FastAPI endpoints with Pydantic schemas that integrate large language model APIs for multi-step enterprise workflows.</li>
+                <li>Built and tested agent tool-use modules including async API connectors, retrieval-augmented generation components with Redis caching, and prompt orchestration logic.</li>
+                <li>Developing evaluation harnesses to benchmark agent accuracy, latency, and reliability across varied task types and edge cases.</li>
+                <li>Collaborating on weekly sprints, documenting agent architectures, and iterating on prompt and system design based on structured feedback.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="card exp-card">
+            <div class="exp-time">Jan 2026 – Present<br>St. Louis, MO</div>
+            <div>
+              <h3 class="exp-role">Teaching Assistant / Grader, Computer Vision</h3>
+              <span class="company teal">Saint Louis University</span>
+              <ul class="bullets">
+                <li>Graded computer vision assignments, delivered rubric-based feedback, and assisted students with debugging and algorithm design.</li>
+                <li>Applied LEAP-VO visual odometry and tracking research to strengthen evaluation practices and clarify core computer vision fundamentals.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="card exp-card">
+            <div class="exp-time">Jan 2026 – Present<br>St. Louis, MO</div>
+            <div>
+              <h3 class="exp-role">Research Assistant, ML Privacy and Systems</h3>
+              <span class="company teal">Saint Louis University</span>
+              <ul class="bullets">
+                <li>Built a shadow-model pipeline using Python to audit membership inference risk in multimodal medical AI through black-box queries and feature-based attack signals.</li>
+                <li>Implemented attack evaluation and ablation experiments to identify leakage sources while reporting results with strict TPR@FPR 0.1% metrics.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="card exp-card">
+            <div class="exp-time">Jan 2024 – Jul 2024<br>Hyderabad, India</div>
+            <div>
+              <h3 class="exp-role">Backend Intern</h3>
+              <span class="company">Bluestone</span>
+              <ul class="bullets">
+                <li>Re-architected order and inventory workflows, reducing steps from 6 to 4 and improving response time by 40% while optimizing FastAPI-based REST endpoints.</li>
+                <li>Improved database performance by adding PostgreSQL SKU indexes, performing data cleansing, and introducing Redis caching patterns that reduced order search latency by 35%.</li>
+                <li>Built a bulk CSV import/export automation tool using Python and REST APIs to eliminate manual data entry for inventory and orders.</li>
+                <li>Documented deployments with Docker, docker-compose, and Kubernetes manifests, wrote unit tests, and participated in peer code reviews through GitHub.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="container">
+        <div class="eyebrow">Skills</div>
+        <h2 class="section-title">Technical Skills</h2>
+        <p class="section-sub">Tools and technologies I use across software development, backend systems, AI workflows, and deployment.</p>
+
+        <div class="skills-grid">
+          <div class="card skill-card">
+            <div class="skill-title">Frontend</div>
+            <div class="tags">
+              <span class="tag">React.js</span><span class="tag">JavaScript</span><span class="tag">TypeScript</span><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">Functional Components</span>
+            </div>
+          </div>
+          <div class="card skill-card">
+            <div class="skill-title">Languages & Backend</div>
+            <div class="tags">
+              <span class="tag">Python</span><span class="tag">Java</span><span class="tag">C/C++</span><span class="tag">FastAPI</span><span class="tag">Pydantic</span><span class="tag">SQLAlchemy</span><span class="tag">Async/Await</span>
+            </div>
+          </div>
+          <div class="card skill-card">
+            <div class="skill-title">Data & AI</div>
+            <div class="tags">
+              <span class="tag">pandas</span><span class="tag">NumPy</span><span class="tag">scikit-learn</span><span class="tag">RAG</span><span class="tag">LLM APIs</span><span class="tag">Evaluation Harnesses</span>
+            </div>
+          </div>
+          <div class="card skill-card">
+            <div class="skill-title">Databases & Analytics</div>
+            <div class="tags">
+              <span class="tag">PostgreSQL</span><span class="tag">MySQL</span><span class="tag">Redis</span><span class="tag">Snowflake</span><span class="tag">Power BI</span><span class="tag">MS Excel</span>
+            </div>
+          </div>
+          <div class="card skill-card">
+            <div class="skill-title">DevOps & Tools</div>
+            <div class="tags">
+              <span class="tag">Docker</span><span class="tag">Kubernetes</span><span class="tag">Jenkins</span><span class="tag">CI/CD</span><span class="tag">Git</span><span class="tag">GitHub</span><span class="tag">Linux</span><span class="tag">Postman</span><span class="tag">Figma</span>
+            </div>
+          </div>
+          <div class="card skill-card">
+            <div class="skill-title">Core Concepts</div>
+            <div class="tags">
+              <span class="tag">REST APIs</span><span class="tag">OpenAPI/Swagger</span><span class="tag">Caching Patterns</span><span class="tag">Workflow Optimization</span><span class="tag">Testing</span><span class="tag">Code Review</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="container">
+        <div class="eyebrow">Projects</div>
+        <h2 class="section-title">Projects</h2>
+        <p class="section-sub">A few projects that reflect my work in full-stack development, machine learning, games, and software engineering.</p>
+
+        <div class="projects-grid">
+          <div class="card project-card">
+            <div class="project-num">01</div>
+            <h3>Portfolio Website</h3>
+            <p>Responsive portfolio website showcasing my experience, projects, education, and contact information with mobile-friendly navigation and clean modern UI.</p>
+            <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">Responsive Design</span></div>
+            <div class="project-links">
+              <a class="small-link" href="https://github.com/Roshan10052001/portfolio" target="_blank" rel="noreferrer">GitHub Repo</a>
+            </div>
+          </div>
+
+          <div class="card project-card">
+            <div class="project-num">02</div>
+            <h3>Farmer Harvest</h3>
+            <p>Browser-based JavaScript game with sprite animations, crop collection mechanics, AI competitor logic, modular structure, and JSON-based difficulty levels.</p>
+            <div class="tags"><span class="tag">JavaScript</span><span class="tag">Game Logic</span><span class="tag">JSON</span></div>
+            <div class="project-links">
+              <a class="small-link" href="https://github.com/Roshan10052001/farmer-harvest" target="_blank" rel="noreferrer">GitHub Repo</a>
+            </div>
+          </div>
+
+          <div class="card project-card">
+            <div class="project-num">03</div>
+            <h3>TutorPro</h3>
+            <p>Collaborative software engineering project involving frontend and backend work, feature updates, branch-based development, and practical Git/GitHub workflows.</p>
+            <div class="tags"><span class="tag">JavaScript</span><span class="tag">Full-Stack</span><span class="tag">GitHub</span></div>
+            <div class="project-links">
+              <a class="small-link" href="https://github.com/Roshan10052001/TutorPro" target="_blank" rel="noreferrer">GitHub Repo</a>
+            </div>
+          </div>
+
+          <div class="card project-card">
+            <div class="project-num">04</div>
+            <h3>Event Planning Platform</h3>
+            <p>FastAPI and SQLAlchemy-powered CRUD application with role-based authentication, Pydantic validation, RSVP endpoints, and a Dockerized deployment runbook with Kubernetes manifests.</p>
+            <div class="tags"><span class="tag">FastAPI</span><span class="tag">SQLAlchemy</span><span class="tag">Docker</span><span class="tag">Kubernetes</span></div>
+          </div>
+
+          <div class="card project-card">
+            <div class="project-num">05</div>
+            <h3>Rainfall Prediction Model</h3>
+            <p>Reproducible machine learning pipeline in Python using pandas and NumPy for preprocessing and feature engineering, with regression models built and evaluated using scikit-learn.</p>
+            <div class="tags"><span class="tag">Python</span><span class="tag">pandas</span><span class="tag">NumPy</span><span class="tag">scikit-learn</span></div>
+          </div>
+
+          <div class="card project-card">
+            <div class="project-num">06</div>
+            <h3>Long-term Point Tracking</h3>
+            <p>Research course project exploring LEAP, anchor-based tracking, and probabilistic modules, with simplified architecture notes and visual explanations.</p>
+            <div class="tags"><span class="tag">Computer Vision</span><span class="tag">Research</span><span class="tag">Tracking</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="education">
+      <div class="container">
+        <div class="eyebrow">Education</div>
+        <h2 class="section-title">Education & Certifications</h2>
+        <p class="section-sub">My academic background and certifications that support my software and AI engineering work.</p>
+
+        <div class="edu-grid">
+          <div class="card edu-card">
+            <h3>Saint Louis University</h3>
+            <p>Master of Science in Computer Science<br>Aug 2024 – May 2026<br>St. Louis, Missouri</p>
+            <div class="gpa">GPA: 3.73</div>
+          </div>
+          <div class="card edu-card">
+            <h3>Fortune School of Business, Osmania University</h3>
+            <p>Bachelor of Computer Applications<br>Aug 2021 – Jun 2024<br>Hyderabad, India</p>
+            <div class="gpa">GPA: 3.80</div>
+          </div>
+        </div>
+
+        <div class="cert-grid">
+          <div class="card cert-card">
+            <div class="cert-icon">☁️</div>
+            <div><h3>Oracle Cloud Infrastructure 2023 Certified Foundations Associate</h3><p>Cloud fundamentals and platform concepts.</p></div>
+          </div>
+          <div class="card cert-card">
+            <div class="cert-icon">🐍</div>
+            <div><h3>Coursera – Advanced Python</h3><p>Python programming and advanced concepts.</p></div>
+          </div>
+          <div class="card cert-card">
+            <div class="cert-icon">🔣</div>
+            <div><h3>Coursera – Algorithms</h3><p>Algorithmic thinking and problem solving.</p></div>
+          </div>
+          <div class="card cert-card">
+            <div class="cert-icon">🤖</div>
+            <div><h3>Coursera – AI For Everyone</h3><p>Foundational AI and real-world applications.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="eyebrow">Contact</div>
+        <h2 class="section-title">Let’s Connect</h2>
+        <p class="section-sub">Open to software development, backend engineering, and AI-related opportunities.</p>
+
+        <div class="contact-grid">
+          <a class="card contact-card" href="mailto:gudduyadav609054@gmail.com">
+            <div class="contact-icon">✉️</div>
+            <div class="contact-text"><small>Email</small><span>gudduyadav609054@gmail.com</span></div>
+          </a>
+          <a class="card contact-card" href="tel:+13148983350">
+            <div class="contact-icon">📞</div>
+            <div class="contact-text"><small>Phone</small><span>+1 314 898 3350</span></div>
+          </a>
+          <a class="card contact-card" href="https://www.linkedin.com/in/guddu-yadav/" target="_blank" rel="noreferrer">
+            <div class="contact-icon">💼</div>
+            <div class="contact-text"><small>LinkedIn</small><span>linkedin.com/in/guddu-yadav</span></div>
+          </a>
+          <a class="card contact-card" href="https://github.com/Roshan10052001/" target="_blank" rel="noreferrer">
+            <div class="contact-icon">⌨️</div>
+            <div class="contact-text"><small>GitHub</small><span>github.com/Roshan10052001</span></div>
+          </a>
+          <a class="card contact-card" href="./Guddu_Yadav_Resume.pdf" target="_blank" rel="noreferrer">
+            <div class="contact-icon">📄</div>
+            <div class="contact-text"><small>Resume</small><span>Open PDF Resume</span></div>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="container footer">
+    Built by Guddu Yadav · Software Developer · Backend, Full-Stack, and AI Engineering
+  </div>
+
+  <script>
+    const navToggle = document.getElementById('navToggle');
+    const navLinks = document.getElementById('navLinks');
+
+    navToggle.addEventListener('click', () => {
+      navLinks.classList.toggle('open');
+    });
+
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        if (window.innerWidth <= 760) {
+          navLinks.classList.remove('open');
+        }
+      });
+    });
+  </script>
+</body>
+</html>
